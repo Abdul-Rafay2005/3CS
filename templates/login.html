@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — AKU Covariate Ranking Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="AKU Logo" class="login-logo">
+      <h1 class="login-title">Aga Khan University</h1>
+      <h2 class="login-subtitle">Covariate Ranking Portal</h2>
+
+      <form method="POST">
+        {% if error %}
+          <p class="login-error">{{ error }}</p>
+        {% endif %}
+        <div class="login-input-group">
+          <input type="text" name="username" placeholder="Username" required>
+        </div>
+        <div class="login-input-group">
+          <input type="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+
+      <p class="login-footer">© {{ 2025 }} Aga Khan University</p>
+    </div>
+  </div>
+</body>
+</html>
